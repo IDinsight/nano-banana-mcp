@@ -416,15 +416,16 @@ export function buildServer(): McpServer {
       title: "Set Image Model",
       description:
         "Switch the Gemini image model used by generate_image and edit_image. " +
-        "Options: 'nano-banana-pro' (highest quality, ~$0.09/img), " +
-        "'nano-banana-2' (newest Flash, 4K capable, ~$0.05/img), " +
+        "Options: 'nano-banana-3' (the default; newest, ~$0.03/img at 1K, ~$0.05 at 2K), " +
+        "'nano-banana-pro' (highest quality, ~$0.09/img), " +
+        "'nano-banana-2' (previous Flash, preview, ~$0.05/img), " +
         "'nano-banana' (original Flash, fastest, ~$0.04/img). " +
         "You can also pass a raw Gemini model ID directly.",
       inputSchema: z.object({
         model: z
           .string()
           .describe(
-            "Model name: 'nano-banana-pro', 'nano-banana-2', 'nano-banana', " +
+            "Model name: 'nano-banana-3', 'nano-banana-pro', 'nano-banana-2', 'nano-banana', " +
             "or a raw Gemini model ID like 'gemini-3-pro-image-preview'"
           ),
       }),
