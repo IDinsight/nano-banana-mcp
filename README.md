@@ -74,7 +74,8 @@ Use Cmd+Q (not just closing the window) — the config is only read at launch.
 
 | Friendly name | Model ID | Notes |
 |---------------|----------|-------|
-| `nano-banana-2` (default) | `gemini-3.1-flash-image-preview` | Fast, good quality |
+| `nano-banana-3` (default) | `gemini-nano-banana-3` | Newest (GA, Dec 2026); follows detailed briefs best |
+| `nano-banana-2` | `gemini-3.1-flash-image-preview` | Previous default (preview); fast, good quality |
 | `nano-banana-pro` | `gemini-3-pro-image-preview` | Highest quality, slower |
 | `nano-banana` | `gemini-2.5-flash-image` | Original flash model |
 

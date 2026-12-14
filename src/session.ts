@@ -16,14 +16,21 @@ import { AsyncLocalStorage } from "node:async_hooks";
 
 // Supported models — map of friendly name → Gemini model ID
 export const KNOWN_MODELS: Record<string, string> = {
+  "nano-banana-3":    "gemini-nano-banana-3",            // Default. GA (Dec 2026), ~$0.05/img at 2K
   "nano-banana-pro":  "gemini-3-pro-image-preview",     // Highest quality, slower, ~$0.09/img
-  "nano-banana-2":    "gemini-3.1-flash-image-preview",  // Newest Flash model, 4K capable
+  "nano-banana-2":    "gemini-3.1-flash-image-preview",  // Previous default (preview), 4K capable
   "nano-banana":      "gemini-2.5-flash-image",          // Original Flash, fast & cheap
 };
 
+// Nano Banana 3 became the default after a side-by-side test on one lesson's
+// pictures: it followed the illustration briefs more closely than nano-banana-2
+// (no unrequested characters, depth shown by overlap) and, unlike it, is not a
+// preview model that Google can change or withdraw.
+const DEFAULT_MODEL = KNOWN_MODELS["nano-banana-3"];
+
 /** The three runtime-mutable settings, scoped to one MCP session. */
 export interface SessionSettings {
-  /** The active model — starts as Flash (nano-banana-2), changeable via set_model. */
+  /** The active model — starts as DEFAULT_MODEL, changeable via set_model. */
   currentModel: string;
   /** The active resolution — API supports only 1K/2K/4K. Starts at 1K (smallest). */
   currentResolution: string;
@@ -31,10 +38,10 @@ export interface SessionSettings {
   signedUrlMinutes: number;
 }
 
-/** Build a fresh settings object with the same defaults the server has always used. */
+/** Build a fresh settings object with the server's defaults. */
 export function createSessionSettings(): SessionSettings {
   return {
-    currentModel: KNOWN_MODELS["nano-banana-2"],
+    currentModel: DEFAULT_MODEL,
     currentResolution: "1K",
     signedUrlMinutes: parseInt(process.env.FIREBASE_SIGNED_URL_MINUTES || "30", 10),
   };
